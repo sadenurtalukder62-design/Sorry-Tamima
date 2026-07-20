@@ -219,4 +219,24 @@ transform:scale(1.08);
 
 background:#ff2f86;
 
-}
+}// Ripple Effect
+
+document.addEventListener("click",function(e){
+
+const ripple=document.createElement("div");
+
+ripple.className="ripple";
+
+ripple.style.left=e.clientX+"px";
+
+ripple.style.top=e.clientY+"px";
+
+document.body.appendChild(ripple);
+
+setTimeout(()=>{
+
+ripple.remove();
+
+},800);
+
+});
