@@ -1,52 +1,76 @@
-const typingText =
-"I made this little website because a simple 'sorry' never felt enough.";
+const scenes = document.querySelectorAll(".scene");
+let current = 0;
+
+// -------- Typewriter --------
+const type = document.querySelector(".type");
+
+const message =
+"Before you read anything... just give me one minute. That's all I'm asking. ❤️";
 
 let i = 0;
 
-const typing = document.querySelector(".typing");
-
 function typeWriter() {
-
-if (i < typingText.length) {
-
-typing.innerHTML += typingText.charAt(i);
-
-i++;
-
-setTimeout(typeWriter,45);
-
-}
-
+    if (i < message.length) {
+        type.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
 }
 
 typeWriter();
 
-const start=document.getElementById("startBtn");
+// -------- Floating Hearts --------
 
-const next1=document.getElementById("next1");
+const particles = document.getElementById("particles");
 
-const next2=document.getElementById("next2");
+function createHeart(){
 
-start.onclick=function(){
+const heart = document.createElement("div");
 
-document.querySelector(".container").style.display="none";
+heart.className="heart";
 
-document.getElementById("scene2").style.display="flex";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(16+Math.random()*18)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+particles.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},10000);
 
 }
 
-next1.onclick=function(){
+setInterval(createHeart,350);
 
-document.getElementById("scene2").style.display="none";
+// -------- Tap To Next --------
 
-document.getElementById("scene3").style.display="flex";
+document.body.addEventListener("click",(e)=>{
 
-}
+if(e.target.tagName==="BUTTON") return;
 
-next2.onclick=function(){
+if(current>=scenes.length-1) return;
 
-document.getElementById("scene3").style.display="none";
+scenes[current].classList.remove("active");
 
-document.getElementById("scene4").style.display="flex";
+current++;
+
+scenes[current].classList.add("active");
+
+});
+
+// -------- Yes Button --------
+
+document.getElementById("yes").onclick=function(e){
+
+e.stopPropagation();
+
+alert("Thank you, Tamima ❤️\nI'll do better, not just say sorry.");
 
 }
