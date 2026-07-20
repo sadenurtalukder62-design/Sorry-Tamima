@@ -1,100 +1,134 @@
 const scenes = document.querySelectorAll(".scene");
+const hearts = document.getElementById("hearts");
+
 let current = 0;
+let typing = false;
 
-// -------- Typewriter --------
-const type = document.querySelector(".type");
+// ---------- Typewriter ----------
+function typeWriter(element, speed = 35) {
+    const text = element.dataset.text || element.textContent.trim();
+    element.dataset.text = text;
+    element.textContent = "";
 
-const message =
-"Before you read anything... just give me one minute. That's all I'm asking. ❤️";
+    let i = 0;
+    typing = true;
 
-let i = 0;
+    function write() {
+        if (i < text.length) {
+            element.textContent += text.charAt(i);
+            i++;
+            setTimeout(write, speed);
+        } else {
+            typing = false;
+        }
+    }
 
-function typeWriter() {
-    if (i < message.length) {
-        type.innerHTML += message.charAt(i);
-        i++;
-        setTimeout(typeWriter, 40);
+    write();
+}
+
+// ---------- Show Scene ----------
+function showScene(index) {
+
+    scenes.forEach(scene => scene.classList.remove("active"));
+
+    scenes[index].classList.add("active");
+
+    const p = scenes[index].querySelector(".type");
+
+    if (p) {
+        typeWriter(p);
     }
 }
 
-typeWriter();
+showScene(0);
 
-// -------- Floating Hearts --------
+// ---------- Tap Anywhere ----------
+document.addEventListener("click", function(e) {
 
-const particles = document.getElementById("particles");
+    ripple(e.clientX, e.clientY);
 
-function createHeart(){
+    if (
+        e.target.tagName === "BUTTON"
+    ) return;
 
-const heart = document.createElement("div");
+    if (typing) return;
 
-heart.className="heart";
-
-heart.innerHTML="❤️";
-
-heart.style.left=Math.random()*100+"vw";
-
-heart.style.fontSize=(16+Math.random()*18)+"px";
-
-heart.style.animationDuration=(5+Math.random()*5)+"s";
-
-particles.appendChild(heart);
-
-setTimeout(()=>{
-
-heart.remove();
-
-},10000);
-
-}
-
-setInterval(createHeart,350);
-
-// -------- Tap To Next --------
-
-document.body.addEventListener("click",(e)=>{
-
-if(e.target.tagName==="BUTTON") return;
-
-if(current>=scenes.length-1) return;
-
-scenes[current].classList.remove("active");
-
-current++;
-
-scenes[current].classList.add("active");
+    if (current < scenes.length - 1) {
+        current++;
+        showScene(current);
+    }
 
 });
 
-// -------- Yes Button --------
+// ---------- Ripple ----------
+function ripple(x, y) {
 
-document.getElementById("yes").onclick=function(e){
+    const r = document.createElement("span");
 
-e.stopPropagation();
+    r.className = "ripple";
 
-alert("Thank you, Tamima ❤️\nI'll do better, not just say sorry.");
+    r.style.left = x + "px";
+    r.style.top = y + "px";
 
-}.ripple{
-position:fixed;
-width:20px;
-height:20px;
-border-radius:50%;
-pointer-events:none;
-background:rgba(255,255,255,.45);
-transform:translate(-50%,-50%) scale(0);
-animation:ripple .8s ease-out forwards;
-z-index:9999;
-}
+    document.body.appendChild(r);
 
-@keyframes ripple{
-
-0%{
-transform:translate(-50%,-50%) scale(0);
-opacity:1;
-}
-
-100%{
-transform:translate(-50%,-50%) scale(18);
-opacity:0;
-}
+    setTimeout(() => {
+        r.remove();
+    }, 700);
 
 }
+
+// ---------- Floating Hearts ----------
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+
+    heart.style.left = Math.random()*100 + "%";
+
+    heart.style.fontSize = (18 + Math.random()*22) + "px";
+
+    heart.style.animationDuration = (5 + Math.random()*4) + "s";
+
+    hearts.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    },9000);
+
+}
+
+setInterval(createHeart,500);
+
+// ---------- Buttons ----------
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+yesBtn.addEventListener("click", () => {
+
+    alert("❤️ Thank you... You made my day.");
+
+});
+
+noBtn.addEventListener("mouseover", () => {
+
+    noBtn.style.position = "absolute";
+
+    noBtn.style.left = Math.random()*70 + "%";
+
+    noBtn.style.top = Math.random()*70 + "%";
+
+});
+
+noBtn.addEventListener("click", () => {
+
+    noBtn.style.position = "absolute";
+
+    noBtn.style.left = Math.random()*70 + "%";
+
+    noBtn.style.top = Math.random()*70 + "%";
+
+});
