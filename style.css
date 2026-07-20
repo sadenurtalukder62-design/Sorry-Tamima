@@ -1,42 +1,52 @@
-let current = 0;
-const cards = document.querySelectorAll(".card");
+const typingText =
+"I made this little website because a simple 'sorry' never felt enough.";
 
-function nextPage() {
-    cards[current].classList.remove("active");
-    current++;
-    cards[current].classList.add("active");
+let i = 0;
+
+const typing = document.querySelector(".typing");
+
+function typeWriter() {
+
+if (i < typingText.length) {
+
+typing.innerHTML += typingText.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,45);
+
 }
 
-function yesClicked() {
-    cards[current].classList.remove("active");
-    document.getElementById("thanks").classList.add("active");
-
-    // ❤️ Hearts
-    for(let i=0;i<40;i++){
-        let heart=document.createElement("div");
-        heart.innerHTML="❤️";
-        heart.style.position="fixed";
-        heart.style.left=Math.random()*100+"vw";
-        heart.style.top="100vh";
-        heart.style.fontSize=(20+Math.random()*20)+"px";
-        heart.style.transition="all 3s linear";
-        document.body.appendChild(heart);
-
-        setTimeout(()=>{
-            heart.style.top="-50px";
-            heart.style.opacity="0";
-        },100);
-
-        setTimeout(()=>{
-            heart.remove();
-        },3200);
-    }
 }
 
-function moveButton(btn){
+typeWriter();
 
-    const x=Math.random()*250-125;
-    const y=Math.random()*180-90;
+const start=document.getElementById("startBtn");
 
-    btn.style.transform=`translate(${x}px,${y}px)`;
+const next1=document.getElementById("next1");
+
+const next2=document.getElementById("next2");
+
+start.onclick=function(){
+
+document.querySelector(".container").style.display="none";
+
+document.getElementById("scene2").style.display="flex";
+
+}
+
+next1.onclick=function(){
+
+document.getElementById("scene2").style.display="none";
+
+document.getElementById("scene3").style.display="flex";
+
+}
+
+next2.onclick=function(){
+
+document.getElementById("scene3").style.display="none";
+
+document.getElementById("scene4").style.display="flex";
+
 }
